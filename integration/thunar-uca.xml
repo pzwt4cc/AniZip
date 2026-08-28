@@ -1,0 +1,36 @@
+<!--
+  Thunar custom action.
+
+  Установка:
+    1. Thunar -> Edit -> Configure custom actions... -> "+" (Add)
+    2. Basic tab:
+         Name: Compress with Archiver
+         Command: /home/YOU/Projects/ani-zip/target/release/sevenz-slint %F
+       (замени путь на реальный после `cargo build --release`)
+    3. Appearance Conditions tab:
+         File Pattern: *
+         поставь галки "Other Files" и "Directories"
+    4. Save
+
+  %F подставляет Thunar - список выделенных путей через пробел.
+
+  Ниже - тот же custom action в XML, который можно импортировать напрямую
+  через ~/.config/Thunar/uca.xml (объединить с существующим <actions> блоком,
+  если он там уже есть).
+-->
+<action>
+    <icon>archive-manager</icon>
+    <name>Compress with Archiver</name>
+    <unique-id>1693000000000000-1</unique-id>
+    <command>/home/YOU/Projects/ani-zip/target/release/sevenz-slint %F</command>
+    <description>Compress selected files into an archive</description>
+    <range></range>
+    <patterns>*</patterns>
+    <startup-notify/>
+    <directories/>
+    <audio-files/>
+    <image-files/>
+    <other-files/>
+    <text-files/>
+    <video-files/>
+</action>

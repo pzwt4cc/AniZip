@@ -1,0 +1,20 @@
+[Desktop Entry]
+Type=Application
+Name=Archiver
+Comment=Open, browse and create 7z/zip archives
+Exec=/home/YOU/Projects/ani-zip/target/release/sevenz-slint %F
+Icon=archive-manager
+Terminal=false
+Categories=Utility;Archiving;
+MimeType=application/x-7z-compressed;application/zip;application/x-tar;application/gzip;application/x-rar;
+
+# Установка:
+#   mkdir -p ~/.local/share/applications
+#   cp archiver.desktop ~/.local/share/applications/
+#   (замени путь в Exec на реальный)
+#   update-desktop-database ~/.local/share/applications
+#
+# После этого приложение появится в "Open With" при клике правой кнопкой
+# на архив в ЛЮБОМ файловом менеджере (Nautilus, Thunar, Dolphin, PCManFM),
+# и его можно назначить дефолтным обработчиком .7z/.zip файлов - тогда
+# двойной клик по архиву будет сразу открывать его в нашем приложении.
