@@ -1,0 +1,24 @@
+[Desktop Entry]
+Type=Action
+Name=Compress with Archiver
+Icon=archive-manager
+Profiles=profile-zero;
+
+[X-Action-Profile profile-zero]
+MimeTypes=all/allfiles;
+Exec=/home/YOU/Projects/ani-zip/target/release/sevenz-slint %F
+Name=Default profile
+
+# Установка (PCManFM-Qt и обычный PCManFM, если собран с libfm >= 1.2.4):
+#   mkdir -p ~/.local/share/file-manager/actions
+#   cp pcmanfm-compress.desktop ~/.local/share/file-manager/actions/
+#   (замени путь в Exec на реальный после `cargo build --release`)
+#   перезапусти файловый менеджер
+#     PCManFM-Qt: LXQt Session Settings -> Desktop -> Restart, либо просто killall pcmanfm-qt && pcmanfm-qt &
+#     PCManFM (GTK): killall pcmanfm && pcmanfm &
+#
+# Формат называется DES-EMA (Desktop Entry Spec - Extra Menu Actions) и
+# распознаётся тем же способом также в Caja (MATE) на некоторых сборках,
+# так что можно попробовать не дублируя ничего отдельно под Caja.
+#
+# %F подставляет список выделенных путей через пробел, как и в Thunar.

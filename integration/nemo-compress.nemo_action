@@ -1,0 +1,16 @@
+[Nemo Action]
+Name=Compress with Archiver
+Comment=Compress selected files into an archive
+Exec=/home/YOU/Projects/ani-zip/target/release/sevenz-slint %F
+Icon-Name=archive-manager
+Selection=Any
+Extensions=any;
+
+# Установка:
+#   mkdir -p ~/.local/share/nemo/actions
+#   cp nemo-compress.nemo_action ~/.local/share/nemo/actions/
+#   (замени путь в Exec на реальный)
+#   nemo -q   # перезапустит Nemo при следующем открытии
+#
+# После этого: правая кнопка на файле(ах)/папке(ах) -> "Compress with Archiver".
+# %F подставляет список выделенных путей через пробел.
