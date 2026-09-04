@@ -54,6 +54,17 @@ pub struct Strings {
     pub files_selected_hint: &'static str,
     pub files_received_hint: &'static str,
     pub error_prefix: &'static str,
+
+    pub dlg_title: &'static str,
+    pub dlg_format_label: &'static str,
+    pub dlg_level_label: &'static str,
+    pub dlg_password_label: &'static str,
+    pub dlg_confirm_text: &'static str,
+    pub dlg_cancel_text: &'static str,
+    pub dlg_level_fast: &'static str,
+    pub dlg_level_normal: &'static str,
+    pub dlg_level_max: &'static str,
+    pub gzip_single_file_error: &'static str,
 }
 
 pub fn strings(lang: Lang) -> Strings {
@@ -82,6 +93,17 @@ pub fn strings(lang: Lang) -> Strings {
             files_selected_hint: "Files selected — press \"Compress\" to save as archive",
             files_received_hint: "Files received — press \"Compress\" to choose where to save",
             error_prefix: "Error",
+
+            dlg_title: "Compression options",
+            dlg_format_label: "Format",
+            dlg_level_label: "Compression level",
+            dlg_password_label: "Password (optional)",
+            dlg_confirm_text: "Compress",
+            dlg_cancel_text: "Cancel",
+            dlg_level_fast: "Fast",
+            dlg_level_normal: "Normal",
+            dlg_level_max: "Maximum",
+            gzip_single_file_error: "GZIP format supports only a single file. Choose 7z, zip or tar instead.",
         },
         Lang::Ru => Strings {
             window_title: "Архиватор",
@@ -107,6 +129,17 @@ pub fn strings(lang: Lang) -> Strings {
             files_selected_hint: "Файлы выбраны — нажмите «Сжать», чтобы сохранить архив",
             files_received_hint: "Файлы получены — нажмите «Сжать», чтобы выбрать куда сохранить",
             error_prefix: "Ошибка",
+
+            dlg_title: "Параметры сжатия",
+            dlg_format_label: "Формат",
+            dlg_level_label: "Уровень сжатия",
+            dlg_password_label: "Пароль (необязательно)",
+            dlg_confirm_text: "Сжать",
+            dlg_cancel_text: "Отмена",
+            dlg_level_fast: "Быстрый",
+            dlg_level_normal: "Нормальный",
+            dlg_level_max: "Максимальный",
+            gzip_single_file_error: "Формат GZIP поддерживает только один файл. Выберите 7z, zip или tar.",
         },
     }
 }

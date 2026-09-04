@@ -76,7 +76,7 @@ fn push_entry(entries: &mut Vec<Entry>, name: &str, size: &str, modified: &str, 
     });
 }
 
-fn human_size(bytes: u64) -> String {
+pub fn human_size(bytes: u64) -> String {
     const UNITS: [&str; 5] = ["B", "KB", "MB", "GB", "TB"];
     let mut size = bytes as f64;
     let mut unit = 0;
@@ -108,10 +108,50 @@ pub fn extract(archive: &Path, dest: &Path) -> Result<(), String> {
     }
 }
 
-pub fn create(archive: &Path, sources: &[PathBuf]) -> Result<(), String> {
+pub fn level_to_mx(level_index: i32) -> u8 {
+    match level_index {
+        0 => 1,
+        2 => 9,
+        _ => 5,
+    }
+}
+
+pub fn format_extension(format: &str) -> &'static str {
+    match format {
+        "zip" => "zip",
+        "tar" => "tar",
+        "gzip" => "gz",
+        _ => "7z",
+    }
+}
+
+pub fn create(
+    archive: &Path,
+    sources: &[PathBuf],
+    format: &str,
+    mx_level: u8,
+    password: Option<&str>,
+) -> Result<(), String> {
+    if format == "gzip" && sources.len() > 1 {
+        return Err("gzip-single-file".into());
+    }
+
     let bin = seven_zip_bin()?;
     let mut cmd = Command::new(bin);
-    cmd.arg("a").arg(archive);
+    cmd.arg("a")
+        .arg(format!("-t{format}"))
+        .arg(format!("-mx{mx_level}"))
+        .arg(archive);
+
+    if let Some(pw) = password {
+        if !pw.is_empty() {
+            cmd.arg(format!("-p{pw}"));
+            if format == "7z" {
+                cmd.arg("-mhe=on");
+            }
+        }
+    }
+
     for src in sources {
         cmd.arg(src);
     }
